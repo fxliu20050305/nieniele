@@ -1,0 +1,23 @@
+name: NieNieLe
+options:
+  bundleIdPrefix: com.fxliu
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  NieNieLe:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - NieNieLe
+    info:
+      path: NieNieLe/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.fxliu.nieniele
+        PRODUCT_NAME: NieNieLe
+        TARGETED_DEVICE_FAMILY: "1,2"
+        IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+        SWIFT_VERSION: "5.0"
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
