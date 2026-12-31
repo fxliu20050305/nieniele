@@ -1,0 +1,31 @@
+name: Build IPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen and ldid
+        run: brew install xcodegen ldid
+      - name: Generate project
+        run: xcodegen generate
+      - name: Build unsigned app
+        run: |
+          xcodebuild -project NieNieLe.xcodeproj -scheme NieNieLe -sdk iphoneos -configuration Release -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO ARCHS=arm64 ONLY_ACTIVE_ARCH=NO
+      - name: Fake-sign and package IPA
+        run: |
+          APP=$(find build -name "*.app" -type d | head -1)
+          echo "APP=$APP"
+          ldid -S"$PWD/NieNieLe/entitlements.plist" "$APP/NieNieLe"
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -r NieNieLe.ipa Payload
+          ls -lh NieNieLe.ipa
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: NieNieLe-IPA
+          path: NieNieLe.ipa
