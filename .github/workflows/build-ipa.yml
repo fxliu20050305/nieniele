@@ -5,11 +5,11 @@ on:
     branches: [ main ]
 jobs:
   build:
-    runs-on: macos-15-intel
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
       - name: Install XcodeGen and ldid
-        run: brew install xcodegen ldid
+        run: brew unlink openssl@1.1 2>/dev/null; brew install xcodegen ldid
       - name: Generate project
         run: xcodegen generate
       - name: Build unsigned app
